@@ -10,7 +10,7 @@ succeeds.
 
 ## Method
 
-![System architecture]((https://github.com/USFJUM/High-Speed-Pass-and-Return-Manoeuvres-in-CARLA/blob/main/fig1_architecture.png))
+![System architecture](fig1_architecture.png)
 
 *Figure 1. System architecture. Only the curve selector is trained.*
 
@@ -19,7 +19,7 @@ The road is the highway of CARLA `Town04_Opt`. The slow cars drive at 60 % of th
 speed, in the ego lane and the lane beside it in turn. An episode succeeds when every car
 is passed, the ego car is back in its lane and there was no collision.
 
-![Manoeuvre scenario](docs/figures/fig4_scenario.png)
+![Manoeuvre scenario](fig4_scenario.png)
 
 *Figure 2. Pass-and-return around three cars at 80 km/h. Illustration from the passing rule
 and the default 2.5 s curve with ideal tracking, not a CARLA recording.*
@@ -41,7 +41,7 @@ the car's offset and heading and ends on the lane centre.
 - **Reward:** penalties for tracking error, lateral acceleration, jerk and duration, and
   an extra penalty for a collision. Each manoeuvre is one terminal transition.
 
-![Bezier candidates](docs/figures/fig3_bezier_candidates.png)
+![Bezier candidates](fig3_bezier_candidates.png)
 
 *Figure 3. The 15 candidates for a 3.5 m lane change on a straight road without other cars.*
 
@@ -60,7 +60,7 @@ and an MPC (`planner/mpc.py`) are also included.
 Training starts at 20 km/h. Five successes in a row add 10 km/h and five failures in a
 row remove 10 km/h, between 20 and 150 km/h.
 
-![Training method](docs/figures/fig2_training.png)
+![Training method](fig2_training.png)
 
 *Figure 4. Two-stage training and the learning loop of the curve selector.*
 
@@ -71,7 +71,7 @@ a LiDAR bird's-eye view, a Double DQN that selects a goal, and Q-guided A*
 decides the lane, so **only the Bezier DQN is trained**. Car positions come from the
 simulator, not from perception.
 
-![Imitation pretraining](docs/figures/fig5_imitation_pretraining.png)
+![Imitation pretraining](fig5_imitation_pretraining.png)
 
 *Figure 5. Encoder pretraining: starting from ImageNet weights, the encoder was trained by imitation on
 the Waymo End-to-End driving dataset in Google Colab (`train_waymo.py`), then frozen. With the default rule, the encoder does not affect steering. The optional
@@ -100,7 +100,7 @@ first. Checkpoints are described in [checkpoints/README.md](checkpoints/README.m
 ## Project layout
 ```
 planner/      road model, curves, trackers, CARLA environment, training loop
-docs/figures/ figures used in this README
+fig*.png      figures used in this README
 tests/        logic tests that run without CARLA
 protos/       Waymo Open Dataset message definitions (Apache 2.0)
 *waymo*, wod_e2e.py   optional imitation pretraining of the encoder
