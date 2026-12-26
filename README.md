@@ -10,7 +10,7 @@ succeeds.
 
 ## Method
 
-![System architecture](USFJUM/High-Speed-Pass-and-Return-Manoeuvres-in-CARLA/fig1_architecture.png)
+![System architecture](High-Speed-Pass-and-Return-Manoeuvres-in-CARLA/fig1_architecture.png)
 
 *Figure 1. System architecture. Only the curve selector is trained.*
 
