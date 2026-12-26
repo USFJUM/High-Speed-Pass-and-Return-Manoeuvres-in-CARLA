@@ -1,0 +1,8 @@
+numpy
+torch
+torchvision
+pillow
+pygame
+matplotlib
+grpcio-tools
+# carla: install the version that matches your simulator
