@@ -64,18 +64,7 @@ row remove 10 km/h, between 20 and 150 km/h.
 
 *Figure 4. Two-stage training and the learning loop of the curve selector.*
 
-### 6. Other components
-The project started as a hybrid planner: a ResNet-18 encoder (pretrained on Waymo data),
-a LiDAR bird's-eye view, a Double DQN that selects a goal, and Q-guided A*
-(`planner/models.py`, `agent.py`, `road.py`). With `rule_pass = True` (default) the rule
-decides the lane, so **only the Bezier DQN is trained**. Car positions come from the
-simulator, not from perception.
 
-![Imitation pretraining](fig5_imitation_pretraining.png)
-
-*Figure 5. Encoder pretraining: starting from ImageNet weights, the encoder was trained by imitation on
-the Waymo End-to-End driving dataset in Google Colab (`train_waymo.py`), then frozen. With the default rule, the encoder does not affect steering. The optional
-neural driver (`drive.py`) also uses its features.*
 
 ## Installation
 ```
